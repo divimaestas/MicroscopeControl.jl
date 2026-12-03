@@ -50,5 +50,5 @@ function export_state(sh::ShutterTTL)
         "channel"   => sh.channel,
         "is_open"   => sh.is_open,
     )
-    return attributes
+    return attributes, nothing, Dict{String,Any}()
 end
