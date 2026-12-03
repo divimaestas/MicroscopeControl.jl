@@ -9,3 +9,8 @@
 /manuals
 # Local run output: test records, logs, handoffs (lab decision 0028)
 dev/output/
+dev/*.so
+dev/_to_delete/
+dev/*.bak
+dev/_to_delete/
+dev/*.bak
