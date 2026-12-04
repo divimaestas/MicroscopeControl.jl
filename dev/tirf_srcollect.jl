@@ -47,10 +47,13 @@ grab() = (for _ in 1:3; im = M.capture(cam); im === nothing || return im; end; n
 
 img  = Observable(zeros(UInt16,1024,1024))
 clim = Observable((0.0, 65535.0))
+rng  = Observable("[0 0]")   # MATLAB's RangeDisplay: the frame's own [min max]
 msg  = Observable("ready")
 live = Observable(false); abrt = Observable(false); busy = Observable(false)
 function show!(f)
     img[] = f
+    lo, hi = extrema(f)
+    rng[] = "[$lo $hi]"
     return nothing
 end
 
@@ -75,6 +78,7 @@ for ia in (:rectanglezoom, :dragpan, :limitreset, :scrollzoom)
     deregister_interaction!(vax, ia)
 end
 vhm = image!(vax, img, colormap=:grays, colorrange=clim)
+text!(vax, 50, 50; text=rng, color=RGBf(0,1,0), fontsize=16, align=(:left, :top))
 Colorbar(fig[1,2], vhm, width=14)
 Label(fig[2,1:2], msg, halign=:left, tellwidth=false)
 
